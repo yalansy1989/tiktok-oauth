@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>TikTok OAuth Callback</title>
+</head>
+<body>
+  <h2>جاري إتمام تسجيل الدخول...</h2>
+  <script>
+    (async () => {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('code');
+      const state = params.get('state');
+
+      if (code && state) {
+        // نعيد فتح الصفحة الرئيسية إذا كانت مفتوحة
+        if (window.opener && window.opener.tiktokManager) {
+          await window.opener.tiktokManager.finishOAuth(code, state);
+          window.close();
+        } else {
+          document.body.innerHTML = "تم تسجيل الدخول بنجاح. يمكنك العودة للتطبيق.";
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
